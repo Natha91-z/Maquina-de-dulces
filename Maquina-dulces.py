@@ -13,7 +13,7 @@ productos = []
 def mostrar_dulces():
     print('\nDulces disponibles:')
     for dulce in dulces:
-        print(f"{dulce.get['id']}. {dulce.get['nombre']} - ${dulce.get['precio']}")
+        print(f"{dulce.get('id')}. {dulce.get('nombre')} - ${dulce.get('precio')}0")
         
         
 def mostrar_dulces_por_id(id_dulce):
@@ -36,8 +36,14 @@ def comprar_dulce():
         
         
 def mostrar_ticket():
-    pass
-
+    print('\nTicket de compra:')
+    total = 0
+    for producto in productos:
+        print(f"{producto.get('nombre')} - ${producto.get('precio')}")
+        total += producto.get('precio')
+    print(f'Total a pagar: ${total}')
+    
+    
 # Programa principal
 if __name__ == '__main__':
     # Menu principal
