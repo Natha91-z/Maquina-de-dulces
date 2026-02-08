@@ -11,11 +11,30 @@ dulces = [
 productos = []
 
 def mostrar_dulces():
-    pass
+    print('\nDulces disponibles:')
+    for dulce in dulces:
+        print(f"{dulce.get['id']}. {dulce.get['nombre']} - ${dulce.get['precio']}")
+        
+        
+def mostrar_dulces_por_id(id_dulce):
+    for dulce in dulces:
+        if dulce['id'] == id_dulce:
+            return dulce
+    # no se encuentra el dulce
+    return None
 
 def comprar_dulce():
-    pass
+    id_dulce = int(input('Ingrese el ID del dulce que desea comprar: '))
+    dulce = mostrar_dulces_por_id(id_dulce)
 
+    if dulce:
+        productos.append(dulce)
+        print(f'Has comprado: {dulce["nombre"]} por ${dulce["precio"]}')
+    else:
+        print('Dulce no encontrado. Por favor, intente de nuevo.')
+        
+        
+        
 def mostrar_ticket():
     pass
 
